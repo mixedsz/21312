@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercury Redzone UI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Redzone Main UI -->
+    <div id="redzone-ui" class="redzone-ui hidden" style="display: none;">
+        <!-- Close Button -->
+        <button id="close-btn" class="close-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+        
+        <!-- Header -->
+        <div class="ui-header">
+            <div class="header-icon">💀</div>
+            <div class="header-title">
+                <h1>MERCURY REDZONE</h1>
+                <div class="header-subtitle">Combat Zone Active</div>
+                <div class="help-message">If you're stuck press F8 and type /rzclose</div>
+            </div>
+            <div class="header-status">
+                <div class="status-dot"></div>
+                <span>LIVE</span>
+            </div>
+        </div>
+        
+        <!-- Reset Timer -->
+        <div class="reset-timer">
+            <div class="timer-icon">⏰</div>
+            <div class="timer-content">
+                <div class="timer-label">Next Reset In</div>
+                <div id="reset-countdown" class="timer-value">--:--</div>
+            </div>
+        </div>
+        
+        <!-- Personal Stats -->
+        <div class="personal-stats">
+            <div class="personal-stat-item">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-label">Session Kills</div>
+                    <div id="session-kills" class="stat-value">0</div>
+                </div>
+            </div>
+            <div class="personal-stat-item">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <div class="stat-label">Personal Best Streak</div>
+                    <div id="personal-best" class="stat-value">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <!-- Monthly Top Kills -->
+            <div class="stat-card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h3>Top Killer Today</h3>
+                </div>
+                <div class="card-content">
+                    <div id="top-killer-name" class="stat-value">Loading...</div>
+                    <div id="top-killer-kills" class="stat-label">0 kills</div>
+                </div>
+            </div>
+            
+            <!-- Highest Kill Streak -->
+            <div class="stat-card">
+                <div class="card-header">
+                    <div class="card-icon">🔥</div>
+                    <h3>Best Streak Today</h3>
+                </div>
+                <div class="card-content">
+                    <div id="best-streak-name" class="stat-value">Loading...</div>
+                    <div id="best-streak-count" class="stat-label">0 streak</div>
+                </div>
+            </div>
+            
+            <!-- Current Zone Status -->
+            <div class="stat-card">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <h3>Zone Information</h3>
+                </div>
+                <div class="card-content">
+                    <div class="zone-info">
+                        <div class="info-item">
+                            <span class="info-label">Players in Zone:</span>
+                            <span id="players-count" class="info-value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Mode:</span>
+                            <span id="zone-mode" class="info-value">All Weapons</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Status:</span>
+                            <span id="zone-status" class="info-value status-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Leaderboard Section -->
+        <div class="leaderboard-section">
+            <div class="section-header">
+                <h3>🏆 Monthly Leaderboards</h3>
+            </div>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="kills">🎯 Most Kills</button>
+                <button class="tab-btn" data-tab="streak">🔥 Best Streak</button>
+                <button class="tab-btn" data-tab="kdr">📊 K/D Ratio</button>
+            </div>
+            <div class="leaderboard-content">
+                <div class="leaderboard-tab active" id="kills-tab">
+                    <div class="leaderboard-list" id="killsLeaderboard">
+                        <div class="leaderboard-loading">Loading leaderboard...</div>
+                    </div>
+                </div>
+                <div class="leaderboard-tab" id="streak-tab">
+                    <div class="leaderboard-list" id="streakLeaderboard">
+                        <div class="leaderboard-loading">Loading leaderboard...</div>
+                    </div>
+                </div>
+                <div class="leaderboard-tab" id="kdr-tab">
+                    <div class="leaderboard-list" id="kdrLeaderboard">
+                        <div class="leaderboard-loading">Loading leaderboard...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <div class="section-header">
+                <h3>Recent Eliminations</h3>
+                <div class="activity-count" id="activity-count">0</div>
+            </div>
+            <div id="recent-kills" class="recent-kills">
+                <!-- Recent kills will be populated here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Redzone Indicator (Top Bar) -->
+    <div id="redzone-indicator" class="redzone-indicator hidden">
+        <div class="indicator-content">
+            <div class="indicator-icon">💀</div>
+            <div class="indicator-text">MERCURY REDZONE</div>
+            <div class="indicator-pulse"></div>
+        </div>
+    </div>
+
+    <!-- Kill Feed -->
+    <div id="kill-feed" class="kill-feed">
+        <!-- Kill feed entries will be dynamically added here -->
+    </div>
+
+    <!-- Kill Streak Notification -->
+    <div id="kill-streak" class="kill-streak hidden">
+        <div class="streak-content">
+            <div class="streak-icon">🔥</div>
+            <div class="streak-info">
+                <div class="streak-title">KILL STREAK</div>
+                <div class="streak-number" id="kill-streak-number">5</div>
+            </div>
+            <div class="streak-reward" id="kill-streak-reward">+25 Health</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
